@@ -1,0 +1,589 @@
+### Requisição 1: Listar todos os chamados
+GET http://localhost:8080/chamados
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 200 
+# Content-Type: application/json
+# Content-Length: 1339
+# Date: Wed, 16 Dec 2026 00:27:35 GMT
+# Connection: close
+
+# [
+#   {
+#     "id": 1,
+#     "titulo": "Impressora não liga",
+#     "solicitante": "Usuario 1",
+#     "setor": "Financeiro",
+#     "prioridade": "MEDIA",
+#     "status": "ABERTO"
+#   },
+#   {
+#     "id": 2,
+#     "titulo": "Queda de internet no setor",
+#     "solicitante": "Usuario 2",
+#     "setor": "Operações",
+#     "prioridade": "ALTA",
+#     "status": "EM_ANDAMENTO"
+#   },
+#   {
+#     "id": 3,
+#     "titulo": "Sem acesso ao sistema de pagamentos",
+#     "solicitante": "Usuario 3",
+#     "setor": "Financeiro",
+#     "prioridade": "ALTA",
+#     "status": "ABERTO"
+#   },
+#   {
+#     "id": 4,
+#     "titulo": "Substituição de teclado",
+#     "solicitante": "Usuario 4",
+#     "setor": "RH",
+#     "prioridade": "BAIXA",
+#     "status": "RESOLVIDO"
+#   },
+#   {
+#     "id": 5,
+#     "titulo": "Monitor piscando",
+#     "solicitante": "Usuario 5",
+#     "setor": "Marketing",
+#     "prioridade": "MEDIA",
+#     "status": "EM_ANDAMENTO"
+#   },
+#   {
+#     "id": 6,
+#     "titulo": "Erro no servidor de arquivos",
+#     "solicitante": "Usuario 6",
+#     "setor": "TI",
+#     "prioridade": "ALTA",
+#     "status": "ABERTO"
+#   },
+#   {
+#     "id": 7,
+#     "titulo": "Configuração de e-mail corporativo",
+#     "solicitante": "Usuario 7",
+#     "setor": "Comercial",
+#     "prioridade": "BAIXA",
+#     "status": "RESOLVIDO"
+#   },
+#   {
+#     "id": 8,
+#     "titulo": "Lentidão ao abrir planilhas",
+#     "solicitante": "Usuario 8",
+#     "setor": "Financeiro",
+#     "prioridade": "BAIXA",
+#     "status": "ABERTO"
+#   },
+#   {
+#     "id": 9,
+#     "titulo": "Impressora travando papel",
+#     "solicitante": "Usuario 9",
+#     "setor": "RH",
+#     "prioridade": "MEDIA",
+#     "status": "RESOLVIDO"
+#   },
+#   {
+#     "id": 10,
+#     "titulo": "Instalação do pacote Office",
+#     "solicitante": "Usuario 10",
+#     "setor": "Comercial",
+#     "prioridade": "BAIXA",
+#     "status": "EM_ANDAMENTO"
+#   }
+# ]
+
+# Explicação do resultado:
+
+# A requisição 1 utiliza o endpoint /chamados com GET para listar todos os
+# chamados armazenados no banco de dados PostgreSQL e retorna com status
+# HTTP 200 OK, indicando que a requisição foi realizada com sucesso. No JSON,
+# todos os 10 chamados fictícios iniciais cadastrados por DadosIniciais.java
+# são retornados no formato do ChamadoSaidaDTO.
+
+###
+
+### Requisição 2: Consultar chamado por ID existente
+GET http://localhost:8080/chamados/1
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 200 
+# Content-Type: application/json
+# Content-Length: 126
+# Date: Wed, 16 Dec 2026 00:28:24 GMT
+# Connection: close
+
+# {
+#   "id": 1,
+#   "titulo": "Impressora não liga",
+#   "solicitante": "Usuario 1",
+#   "setor": "Financeiro",
+#   "prioridade": "MEDIA",
+#   "status": "ABERTO"
+# }
+
+# Explicação do resultado:
+
+# A requisição 2 utiliza o endpoint /chamados/1 com o id 1 e GET, que é um chamado
+# já registrado no banco de dados e retorna com status HTTP 200 OK, indicando que a
+# requisição foi realizada com sucesso. No JSON, o chamado com id 1 é retornado.
+
+###
+
+### Requisição 3: Consultar chamado por ID inexistente
+GET http://localhost:8080/chamados/200
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 404 
+# Content-Type: application/json
+# Transfer-Encoding: chunked
+# Date: Wed, 16 Dec 2026 00:28:48 GMT
+# Connection: close
+
+# {
+#   "timestamp": "2026-12-16T00:28:48.538Z",
+#   "status": 404,
+#   "error": "Not Found",
+#   "path": "/chamados/200"
+# }
+
+# Explicação do resultado:
+
+# A requisição 3 utiliza o endpoint /chamados/200 com o id 200 e GET. Como o ID 200
+# não existe no banco de dados, o status HTTP 404 Not Found é retornado, indicando que
+# o chamado não foi encontrado.
+
+###
+
+### Requisição 4: Filtrar chamados por setor
+GET http://localhost:8080/chamados/setor?nome=financeiro
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 200 
+# Content-Type: application/json
+# Content-Length: 404
+# Date: Wed, 16 Dec 2026 00:29:10 GMT
+# Connection: close
+
+# [
+#   {
+#     "id": 1,
+#     "titulo": "Impressora não liga",
+#     "solicitante": "Usuario 1",
+#     "setor": "Financeiro",
+#     "prioridade": "MEDIA",
+#     "status": "ABERTO"
+#   },
+#   {
+#     "id": 3,
+#     "titulo": "Sem acesso ao sistema de pagamentos",
+#     "solicitante": "Usuario 3",
+#     "setor": "Financeiro",
+#     "prioridade": "ALTA",
+#     "status": "ABERTO"
+#   },
+#   {
+#     "id": 8,
+#     "titulo": "Lentidão ao abrir planilhas",
+#     "solicitante": "Usuario 8",
+#     "setor": "Financeiro",
+#     "prioridade": "BAIXA",
+#     "status": "ABERTO"
+#   }
+# ]
+
+# Explicação do resultado:
+
+# A requisição 4 utiliza o endpoint /chamados/setor com GET, passando o nome financeiro
+# com todas as letras minúsculas. Como a consulta no ChamadoRepository utiliza
+# findBySetorIgnoreCase, o setor Financeiro com F maiúsculo foi encontrado com sucesso,
+# retornando status HTTP 200 OK e todos os chamados do setor Financeiro no JSON.
+
+###
+
+### Requisição 5: Filtrar chamados por prioridade
+GET http://localhost:8080/chamados/prioridade?nivel=alta
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 200 
+# Content-Type: application/json
+# Content-Length: 407
+# Date: Wed, 16 Dec 2026 00:29:31 GMT
+# Connection: close
+
+# [
+#   {
+#     "id": 2,
+#     "titulo": "Queda de internet no setor",
+#     "solicitante": "Usuario 2",
+#     "setor": "Operações",
+#     "prioridade": "ALTA",
+#     "status": "EM_ANDAMENTO"
+#   },
+#   {
+#     "id": 3,
+#     "titulo": "Sem acesso ao sistema de pagamentos",
+#     "solicitante": "Usuario 3",
+#     "setor": "Financeiro",
+#     "prioridade": "ALTA",
+#     "status": "ABERTO"
+#   },
+#   {
+#     "id": 6,
+#     "titulo": "Erro no servidor de arquivos",
+#     "solicitante": "Usuario 6",
+#     "setor": "TI",
+#     "prioridade": "ALTA",
+#     "status": "ABERTO"
+#   }
+# ]
+
+# Explicação do resultado:
+
+# A requisição 5 utiliza o endpoint /chamados/prioridade com GET, passando o nível alta
+# em letras minúsculas. O controller retira os espaços do texto e transforma em letras
+# maiúsculas. Como o texto corresponde a um dos valores do ENUM, o texto é convertido
+# para o enum Prioridade.ALTA e consulta o banco pelo método findByPrioridade do
+# ChamadoRepository, retornando status HTTP 200 OK e no JSON todos os chamados
+# com prioridade ALTA.
+
+###
+
+### Requisição 6: Buscar chamados pelo título
+GET http://localhost:8080/chamados/busca?texto=impressora
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 200 
+# Content-Type: application/json
+# Content-Length: 255
+# Date: Wed, 16 Dec 2026 00:29:49 GMT
+# Connection: close
+
+# [
+#   {
+#     "id": 1,
+#     "titulo": "Impressora não liga",
+#     "solicitante": "Usuario 1",
+#     "setor": "Financeiro",
+#     "prioridade": "MEDIA",
+#     "status": "ABERTO"
+#   },
+#   {
+#     "id": 9,
+#     "titulo": "Impressora travando papel",
+#     "solicitante": "Usuario 9",
+#     "setor": "RH",
+#     "prioridade": "MEDIA",
+#     "status": "RESOLVIDO"
+#   }
+# ]
+
+# Explicação do resultado:
+
+# A requisição 6 utiliza o endpoint /chamados/busca com GET, passando o texto impressora.
+# A consulta utiliza o método findByTituloContainingIgnoreCase do ChamadoRepository,
+# retornando status HTTP 200 OK e no JSON todos os chamados cujo título contém a
+# palavra informada, sem diferenciar maiúsculas de minúsculas.
+
+###
+
+### Requisição 7: Listar chamados críticos
+GET http://localhost:8080/chamados/criticos
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 200 
+# Content-Type: application/json
+# Content-Length: 407
+# Date: Wed, 16 Dec 2026 00:30:08 GMT
+# Connection: close
+
+# [
+#   {
+#     "id": 2,
+#     "titulo": "Queda de internet no setor",
+#     "solicitante": "Usuario 2",
+#     "setor": "Operações",
+#     "prioridade": "ALTA",
+#     "status": "EM_ANDAMENTO"
+#   },
+#   {
+#     "id": 3,
+#     "titulo": "Sem acesso ao sistema de pagamentos",
+#     "solicitante": "Usuario 3",
+#     "setor": "Financeiro",
+#     "prioridade": "ALTA",
+#     "status": "ABERTO"
+#   },
+#   {
+#     "id": 6,
+#     "titulo": "Erro no servidor de arquivos",
+#     "solicitante": "Usuario 6",
+#     "setor": "TI",
+#     "prioridade": "ALTA",
+#     "status": "ABERTO"
+#   }
+# ]
+
+# Explicação do resultado:
+
+# A requisição 7 utiliza o endpoint /chamados/criticos com GET, que consulta no
+# ChamadoRepository os chamados com prioridade ALTA e status diferente de RESOLVIDO com
+# findByPrioridadeAndStatusNot, retornando o status HTTP 200 OK, o que indica que a 
+# requisição foi realizada com sucesso, e retornando no JSON apenas os chamados críticos.
+
+###
+
+### Requisição 8: Resumo da quantidade de chamados por status
+GET http://localhost:8080/chamados/resumo
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 200 
+# Content-Type: application/json
+# Content-Length: 55
+# Date: Wed, 16 Dec 2026 00:30:33 GMT
+# Connection: close
+
+# {
+#   "abertos": 4,
+#   "emAndamento": 3,
+#   "resolvidos": 3,
+#   "total": 10
+# }
+
+# Explicação do resultado:
+
+# A requisição 8 utiliza o endpoint /chamados/resumo com GET, que consulta no
+# ChamadoRepository a quantidade de chamados por status usando countByStatus para os
+# status individuais e count para a soma total.
+# O status HTTP foi 200 OK, indicando que a requisição foi bem sucedida. No JSON, com
+# ResumoDTO, as quantidades de chamados abertos, emAndamento, resolvidos e o total
+# foram retornadas corretamente.
+
+###
+
+### Requisição 9: Cadastrar novo chamado
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Mouse sem fio não funciona",
+  "solicitante": "Usuario 11",
+  "setor": "Financeiro",
+  "prioridade": "MEDIA",
+  "status": "ABERTO"
+}
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 201 
+# Location: /chamados/11
+# Content-Type: application/json
+# Transfer-Encoding: chunked
+# Date: Wed, 16 Dec 2026 00:30:57 GMT
+# Connection: close
+
+# {
+#   "id": 11,
+#   "titulo": "Mouse sem fio não funciona",
+#   "solicitante": "Usuario 11",
+#   "setor": "Financeiro",
+#   "prioridade": "MEDIA",
+#   "status": "ABERTO"
+# }
+
+# Explicação do resultado:
+
+# A requisição 9 utiliza o endpoint /chamados com POST para cadastrar um novo
+# chamado, enviando um JSON validado pelo ChamadoEntradaDTO. O status HTTP foi
+# 201 Created, com Location no cabeçalho apontando para o novo chamado, indicando
+# que o chamado foi persistido no banco. No JSON, com ChamadoSaidaDTO, o chamado
+# cadastrado é retornado com o id 11 gerado automaticamente pelo banco de dados.
+
+###
+
+### Requisição 10: Atualizar chamado existente
+PUT http://localhost:8080/chamados/11
+Content-Type: application/json
+
+{
+  "titulo": "Mouse sem fio substituído por modelo USB",
+  "solicitante": "Usuario 11",
+  "setor": "Financeiro",
+  "prioridade": "ALTA",
+  "status": "EM_ANDAMENTO"
+}
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 200 
+# Content-Type: application/json
+# Content-Length: 154
+# Date: Wed, 16 Dec 2026 00:31:17 GMT
+# Connection: close
+
+# {
+#   "id": 11,
+#   "titulo": "Mouse sem fio substituído por modelo USB",
+#   "solicitante": "Usuario 11",
+#   "setor": "Financeiro",
+#   "prioridade": "ALTA",
+#   "status": "EM_ANDAMENTO"
+# }
+
+# Explicação do resultado:
+
+# A requisição 10 utiliza o endpoint /chamados/11 com PUT para atualizar os dados
+# do chamado de id 11 cadastrado anteriormente, enviando os novos valores no corpo
+# da requisição, com ChamadoEntradaDTO. O status HTTP foi 200 OK, indicando que a
+# atualização foi realizada com sucesso. No JSON, o mesmo registro de id 11 é
+# retornado com os dados modificados, sem criar um novo registro no banco.
+
+###
+
+### Requisição 11: Atualizar chamado com ID inexistente
+PUT http://localhost:8080/chamados/200
+Content-Type: application/json
+
+{
+  "titulo": "Teste de atualização inexistente",
+  "solicitante": "Usuario 99",
+  "setor": "TI",
+  "prioridade": "BAIXA",
+  "status": "ABERTO"
+}
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 404 
+# Content-Type: application/json
+# Transfer-Encoding: chunked
+# Date: Wed, 16 Dec 2026 00:31:33 GMT
+# Connection: close
+
+# {
+#   "timestamp": "2026-12-16T00:31:33.979Z",
+#   "status": 404,
+#   "error": "Not Found",
+#   "path": "/chamados/200"
+# }
+
+# Explicação do resultado:
+
+# A requisição 11 utiliza o endpoint /chamados/200 com PUT tentando atualizar um
+# chamado com id 200, que não existe no banco de dados, retornando o status HTTP 
+# 404 Not Found e comprovando que a API trata atualizações para IDs inexistentes
+# corretamente.
+
+###
+
+### Requisição 12: Excluir chamado existente
+DELETE http://localhost:8080/chamados/10
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 204 
+# Date: Wed, 16 Dec 2026 00:31:46 GMT
+# Connection: close
+
+# Explicação do resultado:
+
+# A requisição 12 utiliza o endpoint /chamados/10 com DELETE para remover o chamado
+# de id 10 do banco de dados. O status HTTP foi 204 No Content, sem retornar corpo
+# JSON na resposta, indicando que a exclusão foi realizada com sucesso.
+
+###
+
+### Requisição 13: Excluir chamado com ID inexistente
+DELETE http://localhost:8080/chamados/200
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 404 
+# Content-Type: application/json
+# Transfer-Encoding: chunked
+# Date: Wed, 16 Dec 2026 00:32:02 GMT
+# Connection: close
+
+# {
+#   "timestamp": "2026-12-16T00:32:02.450Z",
+#   "status": 404,
+#   "error": "Not Found",
+#   "path": "/chamados/200"
+# }
+
+# Explicação do resultado:
+
+# A requisição 13 utiliza o endpoint /chamados/200 com DELETE tentando excluir um
+# chamado que não existe no banco de dados. O status HTTP foi 404 Not Found,
+# comprovando que a exclusão de IDs inexistentes é tratada adequadamente pela API.
+
+###
+
+# ==============================================================================
+# TESTE DE PERSISTÊNCIA DOS DADOS APÓS REINICIAR A APLICAÇÃO
+# Após a requisição 13, a aplicação Spring Boot foi parada no terminal
+# e iniciada novamente com ./mvnw spring-boot:run. Em seguida, foram executadas
+# as requisições 14 e 15 para comprovar que os dados permaneceram no banco.
+# ==============================================================================
+
+### Requisição 14: Verificar chamado cadastrado e atualizado após reiniciar a aplicação
+GET http://localhost:8080/chamados/11
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 200 
+# Content-Type: application/json
+# Content-Length: 154
+# Date: Wed, 16 Dec 2026 00:32:55 GMT
+# Connection: close
+
+# {
+#   "id": 11,
+#   "titulo": "Mouse sem fio substituído por modelo USB",
+#   "solicitante": "Usuario 11",
+#   "setor": "Financeiro",
+#   "prioridade": "ALTA",
+#   "status": "EM_ANDAMENTO"
+# }
+
+# Explicação do resultado:
+
+# A requisição 14 utiliza o endpoint /chamados/11 com GET após a aplicação Spring Boot
+# ter sido parada e reiniciada. Diferentemente do Trabalho 01, onde os dados em memória eram
+# perdidos ao reiniciar por conta do uso de ArrayList, no Trabalho 02, o status HTTP retornado 
+# foi 200 OK e no JSON o chamado de id 11 continua disponível com os dados atualizados pela
+# requisição 10, demonstrando que os dados cadastrados permanecem disponíveis após reiniciar 
+# a aplicação.
+
+###
+
+### Requisição 15: Verificar se a exclusão da requisição 12 persiste após reiniciar a aplicação
+GET http://localhost:8080/chamados/10
+
+# Resposta HTTP/JSON:
+
+# HTTP/1.1 404 
+# Content-Type: application/json
+# Transfer-Encoding: chunked
+# Date: Wed, 16 Dec 2026 00:33:11 GMT
+# Connection: close
+
+# {
+#   "timestamp": "2026-12-16T00:33:11.238Z",
+#   "status": 404,
+#   "error": "Not Found",
+#   "path": "/chamados/10"
+# }
+
+# Explicação do resultado:
+
+# A requisição 15 utiliza o endpoint /chamados/10 com GET após a aplicação ter sido reiniciada.
+# O status HTTP retornado foi 404 Not Found, demonstrando que o chamado com id 10, excluído na
+# requisição 12, continuou removido do banco de dados e que o DadosIniciais.java não recriou e 
+# nem duplicou os chamados iniciais ao reiniciar a aplicação.
